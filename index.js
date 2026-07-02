@@ -5,7 +5,7 @@ const express = require('express');
 const cors = require("cors");
 const app = express()
 
-const port = 5000
+const port = process.env.NEXT_BASE_URL || 5000
 
 
 app.use(cors());
@@ -33,7 +33,7 @@ async function run() {
     // Send a ping to confirm a successful connection
 
     const db = client.db('HamimMart')
-    const productCollection = db.collections('grocery')
+    const productCollection = db.collection('grocery')
 
     app.post('/api/grocery', async(req,res)=>{
         const body = req.body;
